@@ -1,0 +1,46 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { clinic, note } from "../data/clinic";
+---
+<section id="trust" class="section trust" data-rec="R-U05" aria-labelledby="trust-title">
+  <div class="container trust__grid">
+    <div class="trust__rating" data-reveal>
+      <h2 id="trust-title" class="trust__title"><span class="trust__figure num">{clinic.rating.value}</span> <span class="trust__label">на doc.ua</span></h2>
+      <p class="lede">Оцінка клініки на doc.ua: {clinic.rating.value} з 5 на основі 201 відгуку.</p>
+    </div>
+    <ul class="trust__facts" data-reveal style="--reveal-delay:80ms">
+      <li>
+        <h3>Ліцензія</h3>
+        <p class="num">{clinic.license.replace("Ліцензія ", "")}</p>
+      </li>
+      <li>
+        <h3>Своя інфраструктура</h3>
+        <p>Операційний блок, денний стаціонар і палати</p>
+      </li>
+      <li class="trust__more">
+        <FutureLink note={note} class="future-link--more">Відгуки пацієнтів</FutureLink>
+        <FutureLink note={note} class="future-link--more">Про клініку</FutureLink>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust { padding-top: 0; }
+  .trust__grid { display: grid; gap: var(--s-8); border-top: var(--line-w) solid var(--color-rule); padding-top: var(--s-8); }
+  .trust__rating { display: grid; gap: var(--s-4); align-content: start; }
+  .trust__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); }
+  .trust__title, .trust__figure, .trust__label { overflow-wrap: break-word; min-width: 0; }
+  .trust__figure { font-size: var(--fs-figure); line-height: 0.9; letter-spacing: -0.03em; }
+  .trust__label { font-size: var(--fs-h2); }
+  .trust__facts { display: grid; gap: 0; border-top: var(--line-w) solid var(--color-ink); }
+  .trust__facts li { display: grid; gap: var(--s-1); padding: var(--s-5) 0; border-bottom: var(--line-w) solid var(--color-rule); }
+  .trust__facts h3 { font-size: 1.25rem; }
+  .trust__facts p { color: var(--color-text); }
+  .trust__facts .trust__more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); border-bottom: 0; }
+  @media (min-width: 1024px) {
+    .trust__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .trust__rating { grid-column: 1 / span 2; padding-right: var(--s-8); }
+    .trust__facts { grid-column: 3 / span 2; margin-left: var(--cell); }
+  }
+</style>

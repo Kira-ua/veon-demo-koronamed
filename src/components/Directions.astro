@@ -1,0 +1,96 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directionGroups, note } from "../data/clinic";
+---
+<section id="directions" class="section section--surface directions" data-rec="R-U02" aria-labelledby="directions-title">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <h2 id="directions-title">Напрями клініки</h2>
+      <p>Усі 18 напрямів у чотирьох групах. Записатися на будь-який напрям можна за телефоном або поштою.</p>
+    </div>
+
+    <div class="crown">
+      <div class="crown__lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="dir-grid">
+        {directionGroups.map((g, gi) => (
+          <div class="dir-group" id={g.id} data-group data-open={gi === 0 ? "true" : "false"}>
+            <h3 class="dir-group__title">
+              <button type="button" class="dir-toggle" aria-expanded={gi === 0 ? "true" : "false"} aria-controls={`${g.id}-list`}>
+                <span>{g.title}</span>
+                <span class="dir-toggle__icon"><Icon name="chevron" /></span>
+              </button>
+            </h3>
+            <ul id={`${g.id}-list`} class="dir-list" data-reveal>
+              {g.items.map((d, i) => (
+                <li style={`--reveal-delay:${Math.min(i * 40, 240)}ms`} class:list={["dir-item", { "dir-item--key": d.key }]}>
+                  <FutureLink note={note} class="dir-row">
+                    <span class="dir-row__name">{d.name}</span>
+                    {d.detail && <span class="dir-row__detail small">{d.detail}</span>}
+                  </FutureLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dir-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .directions .crown__lines { display: none; }
+  .dir-group { border-top: var(--line-w) solid var(--color-line); }
+  .dir-group:last-child { border-bottom: var(--line-w) solid var(--color-line); }
+  .dir-group__title { font-size: var(--fs-h3); }
+  .dir-toggle {
+    width: 100%; display: flex; align-items: center; gap: var(--s-3); min-height: 60px; padding: var(--s-3) 0;
+    background: none; border: 0; color: var(--color-ink); font: inherit; text-align: left; cursor: pointer;
+  }
+  .dir-toggle__icon { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; transition: transform var(--dur-mid) var(--ease-out); }
+  .dir-toggle[aria-expanded="true"] .dir-toggle__icon { transform: rotate(180deg); }
+  html:not(.js) .dir-toggle__icon { display: none; }
+  html:not(.js) .dir-toggle { cursor: default; }
+  .dir-list { padding-bottom: var(--s-5); }
+  /* JS on: phones get an accordion (effect 4). Without JS, every group is open. */
+  @media (max-width: 1023px) {
+    :global(.js) .dir-group[data-open="false"] .dir-list { display: none; }
+    :global(.js) .dir-group[data-open="true"] .dir-list { animation: dir-open var(--dur-mid) var(--ease-out); }
+  }
+  @keyframes dir-open { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .dir-item { border-top: var(--line-w) solid var(--color-rule); }
+  .dir-item :global(.dir-row) {
+    display: grid; gap: 2px; width: 100%; min-height: 48px; padding: var(--s-3) var(--s-2);
+    align-content: center; color: var(--color-ink);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .dir-item :global(.dir-row:hover), .dir-item :global(.dir-row:focus-visible) { background: var(--color-bg); }
+  .dir-item :global(.dir-row:active) { background: var(--color-bg); }
+  .dir-item :global(.dir-row:focus-visible) { outline-offset: -2px; }
+  .dir-row__name { font-weight: 400; }
+  .dir-row__detail { color: var(--color-text); }
+  .dir-item--key .dir-row__name { font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.25; }
+
+  @media (min-width: 1024px) {
+    .directions .crown__lines { display: block; }
+    .dir-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dir-group, .dir-group:last-child { border: 0; padding-inline: var(--cell); }
+    .dir-toggle { display: contents; pointer-events: none; }
+    .dir-group__title { margin-bottom: var(--s-3); }
+    .dir-toggle__icon { display: none; }
+    .dir-list { padding-bottom: 0; }
+    .dir-item:last-child { border-bottom: var(--line-w) solid var(--color-rule); }
+    .dir-item :global(.dir-row) { padding-inline: var(--s-3); margin-inline: calc(-1 * var(--s-3)); width: calc(100% + 2 * var(--s-3)); }
+  }
+  @media (min-width: 1024px) and (hover: hover) {
+    /* Effect 3: hovering a row darkens the nearest grid line */
+    .dir-group { position: relative; }
+    .dir-group::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; margin-left: -0.5px;
+      background: var(--color-ink); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out);
+    }
+    .dir-group:hover::before, .dir-group:focus-within::before { opacity: 1; }
+  }
+</style>

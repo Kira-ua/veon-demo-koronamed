@@ -1,0 +1,13 @@
+---
+// Client logo (file from the clinic, trimmed; not redrawn). Links to the top of this page only.
+interface Props { width?: number; class?: string; }
+const { width = 120, class: cls } = Astro.props;
+const height = Math.round((width * 256) / 705);
+---
+<a href="#top" class:list={["logo", cls]} aria-label="Клініка «Корона», на початок сторінки">
+  <img src="/img/logo-korona-160.webp" srcset="/img/logo-korona-160.webp 160w, /img/logo-korona-320.webp 320w" sizes={`${width}px`} width={width} height={height} alt="" decoding="async" />
+</a>
+<style>
+  .logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo img { width: var(--logo-w, auto); height: auto; }
+</style>

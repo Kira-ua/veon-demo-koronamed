@@ -1,0 +1,58 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic, note } from "../data/clinic";
+const anchors = [{ href: "#directions", label: "Напрями" }, { href: "#doctors", label: "Лікарі" }, { href: "#prices", label: "Ціни" }];
+const pages = ["Про клініку", "Відгуки", "Статті", "Політика конфіденційності"];
+---
+<footer id="footer" class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo width={128} />
+      <p>{clinic.slogan}</p>
+      <p class="small num">{clinic.license}</p>
+    </div>
+    <div class="footer__contacts">
+      <p>{clinic.address}<br />{clinic.hours[0]}<br />{clinic.hours[1]}</p>
+      <ul>
+        {clinic.phones.map((p) => <li><a class="text-link num" href={p.href}>{p.label}</a></li>)}
+        <li><a class="text-link" href={`mailto:${clinic.email}`}>{clinic.email}</a></li>
+      </ul>
+      <ul class="footer__social" aria-label="Соцмережі">
+        {clinic.socials.map((s) => <li><a class="text-link" href={s.href} target="_blank" rel="noopener">{s.label}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+      </ul>
+    </div>
+    <nav class="footer__nav" aria-label="Сторінки сайту">
+      <ul>
+        {anchors.map((a) => <li><a class="footer__anchor" href={a.href}>{a.label}</a></li>)}
+        {pages.map((p) => <li><FutureLink note={note}>{p}</FutureLink></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer__base small">
+    <p>© 2026 {clinic.name}</p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: var(--line-w) solid var(--color-line); padding-block: var(--s-8) var(--s-6); }
+  .footer__grid { display: grid; gap: var(--s-7); }
+  .footer__brand, .footer__contacts { display: grid; gap: var(--s-3); align-content: start; }
+  .footer__brand :global(.logo) { --logo-w: 128px; }
+  .footer__brand p:first-of-type { color: var(--color-ink); }
+  .footer__contacts a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__social { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+  .footer__nav ul { display: grid; gap: 0; }
+  .footer__nav :global(.future-link) { min-height: 44px; color: var(--color-text); }
+  .footer__anchor { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: .2em; transition: color var(--dur-fast) var(--ease-out); }
+  .footer__anchor:hover { color: var(--color-accent); }
+  .footer__base { margin-top: var(--s-7); padding-top: var(--s-4); border-top: var(--line-w) solid var(--color-rule); color: var(--color-text); }
+  @media (min-width: 768px) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .footer__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .footer__grid > * { padding-right: var(--cell); }
+    .footer__brand { grid-column: 1 / span 2; }
+  }
+</style>

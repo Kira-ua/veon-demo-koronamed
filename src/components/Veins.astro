@@ -1,0 +1,77 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, primaryPhone, veinMethods } from "../data/clinic";
+---
+<section id="veins" class="section section--dark on-dark veins" data-rec="R-U03" aria-labelledby="veins-title">
+  <div class="container veins__grid">
+    <div class="veins__main" data-reveal>
+      <h2 id="veins-title">Лікування вен: ЕВЛК, РЧА, склеротерапія</h2>
+      <p class="lede">Судинна хірургія в клініці: малоінвазивні методи лікування варикозу та екзерез підшкірних вен. Метод обирає судинний хірург після огляду на консультації.</p>
+      <ol class="methods">
+        {veinMethods.map((m) => (
+          <li class="method">
+            <span class="method__abbr">{m.abbr}</span>
+            {m.name && <span class="method__name">{m.name}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <aside class="veins__side" aria-label="Хірург і запис" data-reveal style="--reveal-delay:80ms">
+      <figure class="surgeon">
+        <img src="/img/doctor-kikhtiak-320.webp" srcset="/img/doctor-kikhtiak-320.webp 320w, /img/doctor-kikhtiak-400.webp 400w" sizes="(min-width: 1024px) 200px, 40vw" width="320" height="400" alt="Тарас Кіхтяк, судинний хірург клініки «Корона»" loading="lazy" decoding="async" />
+        <figcaption>
+          <span class="surgeon__name">Тарас Кіхтяк</span>
+          <span class="surgeon__role small">Судинний хірург, головний лікар клініки</span>
+        </figcaption>
+      </figure>
+      <div class="veins__price">
+        <span>Первинна консультація спеціаліста</span>
+        <span class="veins__sum num">1300 грн</span>
+      </div>
+      <div class="veins__cta">
+        <a class="btn btn--on-dark" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--ghost-dark" href={clinic.mailto}><Icon name="mail" />Написати на пошту</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .veins { color: var(--color-on-dark); }
+  .veins__grid { display: grid; gap: var(--s-8); }
+  .veins__main { display: grid; gap: var(--s-5); align-content: start; }
+  .veins .lede { color: var(--color-on-dark-muted); }
+  .methods { margin-top: var(--s-4); border-top: var(--line-w) solid var(--color-on-dark-muted); }
+  .method {
+    display: grid; gap: var(--s-1); padding: var(--s-4) 0;
+    border-bottom: var(--line-w) solid var(--color-on-dark-muted);
+  }
+  .method__abbr { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; color: var(--color-on-dark); }
+  .method__name { color: var(--color-on-dark-muted); }
+
+  .veins__side { display: grid; gap: var(--s-5); align-content: start; }
+  .surgeon { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--s-4); align-items: end; }
+  .surgeon img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .surgeon figcaption { display: grid; gap: var(--s-1); }
+  .surgeon__name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; color: var(--color-on-dark); }
+  .surgeon__role { color: var(--color-on-dark-muted); }
+  .veins__price {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-4);
+    padding: var(--s-4) 0; border-block: var(--line-w) solid var(--color-on-dark-muted);
+  }
+  .veins__sum { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; color: var(--color-on-dark); }
+  .veins__cta { display: grid; gap: var(--s-2); }
+  .veins__cta .btn { width: 100%; }
+
+  @media (min-width: 600px) {
+    .veins__cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .veins__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .veins__main { grid-column: 1 / span 2; padding-right: var(--s-8); }
+    .veins__side { grid-column: 3 / span 2; padding-left: var(--cell); }
+    .method { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; gap: var(--s-5); }
+    .surgeon { grid-template-columns: 200px minmax(0, 1fr); }
+  }
+</style>

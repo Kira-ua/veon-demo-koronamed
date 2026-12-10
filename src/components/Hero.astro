@@ -1,0 +1,118 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, keyDirections, primaryPhone } from "../data/clinic";
+---
+<section id="hero" class="hero" data-rec="R-U01,R-S04,R-S05,M-R004" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__top">
+      <div class="hero__text">
+        <h1 id="hero-title">Лікування вен і хірургія одного дня у Львові</h1>
+        <p class="lede">Клініка «Корона» на Снопківській, 18: власний операційний блок, денний стаціонар і 18 напрямів, від консультації до операції.</p>
+      </div>
+      <div class="hero__desk" role="group" aria-label="Запис на прийом">
+        <a class="hero__number num" href={primaryPhone.href}>{primaryPhone.label}</a>
+        <div class="hero__buttons">
+          <a class="btn btn--primary" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+          <a class="btn btn--secondary" href={clinic.mailto}><Icon name="mail" />Написати на пошту</a>
+        </div>
+        <p class="hero__where small">
+          {clinic.addressShort}, Львів<br />
+          {clinic.hours[0]}, {clinic.hours[1]}
+        </p>
+      </div>
+    </div>
+
+    <div class="hero__keys crown">
+      <div class="crown__lines hero__lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <ul class="grid4">
+        {keyDirections.map((d) => (
+          <li>
+            <a class="key" href={d.href}>
+              <span class="key__title">{d.title}</span>
+              <span class="key__text small">{d.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: var(--s-7); }
+  .hero__top { display: grid; gap: var(--s-6); }
+  .hero__text { display: grid; gap: var(--s-4); }
+  .hero__text .lede { max-width: 40rem; }
+  .hero__desk { display: grid; gap: var(--s-4); align-content: start; }
+  .hero__number {
+    font-family: var(--font-display); font-weight: 600; font-size: 1.625rem; line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--color-ink); text-decoration: none; justify-self: start; white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .hero__number:hover { color: var(--color-accent); }
+  .hero__buttons { display: grid; gap: var(--s-2); }
+  .hero__buttons .btn { width: 100%; }
+  .hero__where { color: var(--color-text); }
+
+  /* key directions sit between the crown lines; the lines rise above the row like the strokes of the logo */
+  .hero__keys { margin-top: calc(var(--s-9) + var(--s-2)); }
+  .hero__lines span { top: auto; height: calc(100% + var(--rise, 24px)); width: 2px; background: var(--color-ink); }
+  .hero__lines span:nth-child(3) { background: var(--color-accent); }
+  .hero__lines span:nth-child(5) { right: -1px; }
+  .hero__lines span:nth-child(1) { left: -1px; }
+  .hero__lines span:nth-child(1), .hero__lines span:nth-child(5) { --rise: 24px; }
+  .hero__lines span:nth-child(2), .hero__lines span:nth-child(4) { --rise: 56px; }
+  .hero__lines span:nth-child(3) { --rise: 88px; }
+  .hero__keys li { display: flex; border-bottom: var(--line-w) solid var(--color-line); }
+  .key {
+    position: relative; flex: 1; min-width: 0; overflow-wrap: break-word; display: grid; gap: var(--s-1); align-content: start;
+    min-height: 116px; padding: var(--s-4) var(--cell) var(--s-5);
+    color: var(--color-ink); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .key__title { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.2; }
+  .key__text { color: var(--color-text); }
+  .key:hover { background: var(--color-surface); }
+  .key:hover .key__title { color: var(--color-accent); }
+  .key:focus-visible { outline-offset: -2px; }
+
+  @media (max-width: 374px) {
+    .key { padding-inline: var(--s-4); }
+  }
+  @media (min-width: 600px) {
+    .hero__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: var(--s-8); display: flex; min-height: min(calc(100svh - var(--header-h)), 960px); }
+    .hero__lines span:nth-child(2), .hero__lines span:nth-child(4) { margin-left: -1px; }
+    .hero__lines span:nth-child(3) { margin-left: -1px; }
+    .hero > .container { display: flex; flex-direction: column; }
+    .hero__keys { margin-top: auto; }
+    .hero__top { margin-bottom: calc(var(--s-10) - var(--s-4)); }
+    .hero__top { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .hero__text { grid-column: 1 / span 3; padding-right: var(--s-8); }
+    .hero__desk { grid-column: 4; padding-left: var(--cell); padding-top: var(--s-2); }
+    .hero__number { font-size: clamp(1.375rem, 0.3rem + 1.6vw, 1.75rem); }
+    .hero__buttons { grid-template-columns: 1fr; }
+    .hero__lines span:nth-child(1), .hero__lines span:nth-child(5) { --rise: 64px; }
+    .hero__lines span:nth-child(2), .hero__lines span:nth-child(4) { --rise: 160px; }
+    .hero__lines span:nth-child(3) { --rise: 256px; }
+    .key { min-height: 200px; padding-top: var(--s-6); }
+    .key__title { font-size: var(--fs-h3); }
+  }
+
+  /* Effect 1: the five crown lines grow from the bottom, 60 ms apart (3 lines on phones, quicker) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__lines span { animation: crown-rise var(--dur-crown) var(--ease-out) both; }
+    .hero__lines span:nth-child(3) { animation-delay: 60ms; }
+    .hero__lines span:nth-child(5) { animation-delay: 120ms; }
+    @media (min-width: 1024px) {
+      .hero__lines span:nth-child(1) { animation-delay: 0ms; }
+      .hero__lines span:nth-child(2) { animation-delay: 60ms; }
+      .hero__lines span:nth-child(3) { animation-delay: 120ms; }
+      .hero__lines span:nth-child(4) { animation-delay: 180ms; }
+      .hero__lines span:nth-child(5) { animation-delay: 240ms; }
+    }
+  }
+  @keyframes crown-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+</style>

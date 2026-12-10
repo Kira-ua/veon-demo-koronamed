@@ -1,0 +1,67 @@
+/* Hallmark · shape: crown-grid ledger (custom) · genre: editorial · theme: custom · job: book · idea: "Пять вертикалей короны — сетка всей страницы: между линиями логотипа клиника раскладывает то, что делает, от консультации до операции, точно, как хирургический план" · vibe: "точна, тепла, хірургічно спокійна, без декларацій"
+ * paper: #F6F3EF · accent: #8A2E3C · display: Geologica · body: Golos Text · hero: типографський H1 над п'ятьма лініями корони, стійка запису з номером телефону, чотири ключові напрями між лініями · nav: logo-left, 6 anchors, phone-as-button · footer: light 3-column text · imagery: client photos (doctor portraits from clinic videos) · signature: знак корони, розгорнутий у сітку сторінки
+ * axes: warm-paper/geometric-grotesk/oxblood-signal · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no photos of premises), answered with type, real facts and the crown lines instead of stock */
+/* Hallmark · finish F4 · .btn--on-dark is the primary button only inside the one dark block (#veins), where bordo fails contrast on #343B50; on light surfaces the single filled primary is .btn--primary */
+/* Hallmark · finish 28a · doctor portraits sit far below the fold (veins, doctors); the LCP is the H1 text, so lazy loading is kept on purpose */
+/* Hallmark · finish F25 · on phones the direction details sit in an accordion (concept 5.10 effect 4, ux/demo-home.md 7); each group opens with a 48px toggle, nothing is cut */
+/* Client design tokens: ONLY from design/concept.md (§5.3–5.5, §8.5, veon-concept). Breakpoints: 600 / 768 / 1024 / 1180 px. */
+:root {
+  /* colour */
+  --color-bg: #F6F3EF;
+  --color-surface: #EBE6E0;
+  --color-ink: #343B50;
+  --color-text: #535662;
+  --color-accent: #8A2E3C;
+  --color-accent-hover: #6E2430;
+  --color-on-accent: #F6F3EF;
+  --color-accent-ink: #F6F3EF;   /* text on accent fills */
+  --color-on-dark: #EBE6E0;
+  --color-on-dark-muted: #C9C3BC;
+  --color-line: #898A8D;
+  --color-rule: #C9C2B8;
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --fs-figure: clamp(4rem, 3.1rem + 3.8vw, 7rem);      /* 64 → 112 */
+  --fs-display: clamp(2.375rem, 1.6rem + 3.25vw, 4.5rem); /* 38 → 72 */
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);    /* 30 → 44 */
+  --fs-h3: clamp(1.375rem, 1.25rem + 0.45vw, 1.625rem); /* 22 → 26 */
+  --fs-lede: clamp(1.125rem, 1.07rem + 0.2vw, 1.25rem); /* 18 → 20 */
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);  /* 16 → 17 */
+  --fs-small: 0.875rem;                                 /* 14 */
+  --fs-phone: clamp(1.75rem, 0.3rem + 7.4vw, 3.5rem);  /* 28 at 320, 34 at 390 → 56, contacts number on one line */
+  --lh-tight: 1.05;
+  --lh-head: 1.15;
+  --lh-body: 1.55;
+  --track-display: -0.02em;
+  --measure: 64ch;
+
+  /* space: 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 40px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --space: 16px;                 /* container gutter, grows at 768 */
+  --cell: 24px;                  /* padding inside grid cells, 32 at 1024 */
+  --section-gap: 96px;           /* between light sections, 144 at 1024 */
+  --section-gap-shift: 64px;     /* when background changes, 96 at 1024 */
+  --container: 1360px;
+  --header-h: 60px;
+  --bar-h: 64px;                 /* mobile action bar */
+  --tap: 48px;                   /* button height, ≥ 44 target */
+  --radius: 2px;
+  --line-w: 1px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 220ms;
+  --dur: 420ms;
+  --dur-crown: 460ms;
+}
+@media (min-width: 768px) {
+  :root { --space: 32px; --bar-h: 0px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --cell: 32px; --section-gap: 144px; --section-gap-shift: 96px; }
+}

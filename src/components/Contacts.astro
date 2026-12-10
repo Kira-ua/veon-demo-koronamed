@@ -1,0 +1,107 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, directionGroups } from "../data/clinic";
+const [main, second] = clinic.phones;
+---
+<section id="contacts" class="section section--surface contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__main" data-reveal>
+      <h2 id="contacts-title">Контакти і запис</h2>
+      <a class="contacts__phone num" href={main.href}>{main.label}</a>
+      <div class="contacts__actions">
+        <a class="btn btn--primary" href={main.href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--secondary" href={clinic.mailto}><Icon name="mail" />Написати на пошту</a>
+      </div>
+      <dl class="contacts__list">
+        <div>
+          <dt>Другий номер</dt>
+          <dd><a class="text-link num" href={second.href}>{second.label}</a></dd>
+        </div>
+        <div>
+          <dt>Електронна пошта</dt>
+          <dd><a class="text-link" href={`mailto:${clinic.email}`}>{clinic.email}</a></dd>
+        </div>
+        <div>
+          <dt>Адреса</dt>
+          <dd>
+            {clinic.address}<br />
+            <a class="text-link contacts__map" href={clinic.mapUrl} target="_blank" rel="noopener">Як дістатися<span class="visually-hidden"> (карта відкриється в новій вкладці)</span></a>
+          </dd>
+        </div>
+        <div>
+          <dt>Графік роботи</dt>
+          <dd>{clinic.hours[0]}<br />{clinic.hours[1]}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="request" data-rec="R-U10,R-U08,M-R005" aria-labelledby="request-title" data-reveal style="--reveal-delay:80ms" novalidate>
+      <h3 id="request-title">Заявка на прийом</h3>
+      <div class="field">
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+      </div>
+      <div class="field">
+        <label for="f-dir">Напрям</label>
+        <select id="f-dir" name="direction">
+          <option value="">Оберіть напрям</option>
+          {directionGroups.map((g) => (
+            <optgroup label={g.title}>
+              {g.items.map((d) => <option>{d.name}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <button class="btn request__submit" type="button" aria-disabled="true" aria-describedby="request-note">Надіслати заявку</button>
+      <p id="request-note" class="small request__note">Онлайн-заявка з'явиться в повній версії сайту. Зараз запишіться за телефоном <a class="text-link num" href={main.href}>{main.label}</a>.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--s-8); }
+  .contacts__main { display: grid; gap: var(--s-5); align-content: start; }
+  .contacts__phone {
+    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-phone); line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--color-ink); text-decoration: none; justify-self: start; white-space: nowrap;
+  }
+  .contacts__phone:hover { color: var(--color-accent); }
+  .contacts__actions { display: grid; gap: var(--s-2); }
+  .contacts__list { display: grid; gap: var(--s-4); margin: var(--s-3) 0 0; }
+  .contacts__list div { display: grid; gap: 2px; }
+  .contacts__list dt { font-size: var(--fs-small); color: var(--color-text); }
+  .contacts__list dd { margin: 0; color: var(--color-ink); }
+  .contacts__list a { display: inline-block; padding-block: var(--s-3); }
+
+  .request {
+    display: grid; gap: var(--s-4); align-content: start; padding: var(--s-5);
+    border: var(--line-w) solid var(--color-line); border-radius: var(--radius); background: var(--color-bg);
+  }
+  .request h3 { font-size: var(--fs-h3); }
+  .field { display: grid; gap: var(--s-2); }
+  .field label { font-size: var(--fs-small); color: var(--color-ink); font-weight: 600; }
+  .field input, .field select {
+    width: 100%; min-height: var(--tap); padding: 0 var(--s-3);
+    font: inherit; color: var(--color-ink); background: var(--color-bg);
+    border: var(--line-w) solid var(--color-line); border-radius: var(--radius);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .field input:hover, .field select:hover { border-color: var(--color-ink); }
+  .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .request__submit { width: 100%; }
+  .request__note { color: var(--color-text); }
+
+  @media (min-width: 600px) {
+    .contacts__actions { grid-template-columns: repeat(2, max-content); }
+    .contacts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .contacts__main { grid-column: 1 / span 3; padding-right: var(--s-8); }
+    .request { grid-column: 4; padding: var(--s-6) var(--s-5); }
+  }
+</style>

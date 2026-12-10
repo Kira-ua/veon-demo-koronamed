@@ -1,0 +1,65 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { doctors, note, primaryPhone } from "../data/clinic";
+---
+<section id="doctors" class="section doctors" data-rec="R-U05" aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="section__head doctors__head" data-reveal>
+      <h2 id="doctors-title">Лікарі</h2>
+      <FutureLink note={note} class="future-link--more">Усі лікарі клініки</FutureLink>
+    </div>
+    <div class="crown">
+      <div class="crown__lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <ul class="doc-grid">
+        {doctors.map((d, i) => (
+          <li class:list={["doc", { "doc--lead": d.lead }]} data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <article class="doc__card">
+              <img
+                src={`/img/${d.img}-320.webp`}
+                srcset={`/img/${d.img}-320.webp 320w, /img/${d.img}-400.webp 400w`}
+                sizes={d.lead ? "(min-width: 1024px) 300px, (min-width: 600px) 45vw, 100vw" : "(min-width: 1024px) 280px, (min-width: 600px) 45vw, 100vw"}
+                width="320" height="400" loading="lazy" decoding="async"
+                alt={`${d.name}, ${d.role.toLowerCase()}`}
+              />
+              <div class="doc__body">
+                <h3>{d.name}</h3>
+                <p class="small">{d.role}</p>
+                <a class="btn btn--secondary doc__cta" href={primaryPhone.href}><Icon name="phone" />Записатися</a>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doctors__head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; max-width: none; }
+  .doctors .crown__lines { display: none; }
+  .doc-grid { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); }
+  .doc__card {
+    height: 100%; display: grid; grid-template-rows: auto 1fr;
+    border: var(--line-w) solid var(--color-line); border-radius: var(--radius); background: var(--color-bg);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .doc__card:hover, .doc__card:focus-within { border-color: var(--color-ink); }
+  .doc__card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+  .doc__body { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); }
+  .doc__cta { margin-top: var(--s-3); justify-self: start; }
+  @media (min-width: 600px) {
+    .doc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .doc--lead { grid-column: 1 / -1; }
+    .doc--lead .doc__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; }
+    .doc--lead .doc__card img { border-radius: var(--radius) 0 0 var(--radius); height: 100%; }
+    .doc--lead .doc__body { align-content: end; }
+  }
+  @media (min-width: 1024px) {
+    .doctors .crown__lines { display: block; }
+    .doc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .doc { padding-inline: var(--cell); }
+    .doc--lead { grid-column: 1 / span 2; }
+    .doc--lead h3 { font-size: 2rem; }
+  }
+</style>

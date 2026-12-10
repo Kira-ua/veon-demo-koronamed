@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { clinic, primaryPhone, surgeryItems } from "../data/clinic";
+---
+<section id="surgery" class="section surgery" data-rec="R-U05" aria-labelledby="surgery-title">
+  <div class="container surgery__grid">
+    <div class="surgery__claim" data-reveal>
+      <h2 id="surgery-title">Власний операційний блок і денний стаціонар</h2>
+      <p class="lede">Хірургія одного дня на Снопківській, 18: у клініці є операційний блок, денний стаціонар і палати, тож від консультації й діагностики до втручання ви в одному місці.</p>
+      <div class="surgery__cta">
+        <a class="btn btn--primary" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--secondary" href={clinic.mailto}><Icon name="mail" />Написати на пошту</a>
+      </div>
+    </div>
+    <ul class="surgery__list" data-reveal style="--reveal-delay:80ms">
+      {surgeryItems.map((s) => (
+        <li>
+          <h3>{s.name}</h3>
+          <p>{s.detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .surgery__grid { display: grid; gap: var(--s-8); }
+  .surgery__claim { display: grid; gap: var(--s-5); align-content: start; }
+  .surgery__claim h2 { text-wrap: balance; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); line-height: 1.08; }
+  .surgery__cta { display: grid; gap: var(--s-2); margin-top: var(--s-2); }
+  .surgery__list { border-top: var(--line-w) solid var(--color-ink); }
+  .surgery__list li { display: grid; gap: var(--s-1); padding: var(--s-5) 0; border-bottom: var(--line-w) solid var(--color-rule); }
+  .surgery__list h3 { font-size: 1.25rem; }
+  @media (min-width: 600px) {
+    .surgery__cta { grid-template-columns: repeat(2, max-content); }
+  }
+  @media (min-width: 1024px) {
+    .surgery__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .surgery__claim { grid-column: 1 / span 2; padding-right: var(--s-8); }
+    .surgery__list { grid-column: 3 / span 2; padding-left: 0; margin-left: var(--cell); }
+    .surgery__list h3 { font-size: var(--fs-h3); }
+  }
+</style>

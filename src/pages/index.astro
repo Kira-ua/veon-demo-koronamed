@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Veins from "../components/Veins.astro";
+import Surgery from "../components/Surgery.astro";
+import Prices from "../components/Prices.astro";
+import Doctors from "../components/Doctors.astro";
+import Trust from "../components/Trust.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { clinic, directionGroups } from "../data/clinic";
+
+const title = "Клініка «Корона», Львів — лікування вен і хірургія одного дня";
+const description = "Хірургічна клініка у Львові на Снопківській, 18: ЕВЛК і РЧА при варикозі, лапароскопія, ендоскопія під сном, 18 напрямів. Запис: +38 (068) 776 65 54.";
+
+// JSON-LD (concept 5.9). No site URL and no third-party rating on purpose.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: clinic.name,
+  slogan: clinic.slogan,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Снопківська, 18",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  telephone: clinic.phones.map((p) => p.href.replace("tel:", "")),
+  email: clinic.email,
+  openingHours: ["Mo-Fr 08:00-19:00", "Sa 10:00-15:00"],
+  medicalSpecialty: directionGroups.flatMap((g) => g.items.map((d) => d.name)),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Veins />
+  <Surgery />
+  <Prices />
+  <Doctors />
+  <Trust />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

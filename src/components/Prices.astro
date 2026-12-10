@@ -1,0 +1,72 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { clinic, note, prices, primaryPhone } from "../data/clinic";
+---
+<section id="prices" class="section section--surface prices" data-rec="R-U04" aria-labelledby="prices-title">
+  <div class="container">
+    <div class="section__head" data-reveal>
+      <h2 id="prices-title">Вартість консультацій і процедур</h2>
+    </div>
+    <div class="crown">
+      <div class="crown__lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="prices__grid">
+        <table class="ledger" data-reveal>
+          <caption class="visually-hidden">Ціни на консультації та процедури</caption>
+          <thead>
+            <tr><th scope="col">Послуга</th><th scope="col">Вартість</th></tr>
+          </thead>
+          <tbody>
+            {prices.map((p) => (
+              <tr>
+                <th scope="row">
+                  <span class="ledger__name">{p.name}</span>
+                  {p.detail && <span class="ledger__detail small">{p.detail}</span>}
+                </th>
+                <td class:list={["num", { "ledger__text": !p.unit }]}>
+                  {p.unit ? <Fragment><span class="ledger__value">{p.value}</span> <span class="ledger__unit">{p.unit}</span></Fragment> : p.value}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="prices__side" data-reveal style="--reveal-delay:80ms">
+          <p>Ціни з прайсу клініки. Уточнити вартість і записатися можна за телефоном або поштою.</p>
+          <a class="btn btn--primary" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+          <a class="btn btn--secondary" href={clinic.mailto}><Icon name="mail" />Написати на пошту</a>
+          <FutureLink note={note} class="future-link--more">Повний прайс</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prices .crown__lines { display: none; }
+  .prices__grid { display: grid; gap: var(--s-8); }
+  .ledger { width: 100%; border-collapse: collapse; border-top: var(--line-w) solid var(--color-ink); }
+  .ledger thead th { padding-block: var(--s-2); font-size: var(--fs-small); font-weight: 400; color: var(--color-text); }
+  .ledger thead th:last-child { text-align: right; }
+  .ledger tr { border-bottom: var(--line-w) solid var(--color-rule); transition: background-color var(--dur-fast) var(--ease-out); }
+  .ledger tr:hover { background: var(--color-bg); }
+  .ledger th, .ledger td { padding: var(--s-4) var(--s-2); vertical-align: baseline; }
+  .ledger th { text-align: left; font-weight: 400; }
+  .ledger__name { display: block; color: var(--color-ink); }
+  .ledger__detail { display: block; color: var(--color-text); }
+  .ledger td { text-align: right; white-space: nowrap; color: var(--color-ink); }
+  .ledger__value { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; }
+  .ledger__unit { font-size: var(--fs-small); }
+  .ledger td.ledger__text { white-space: normal; font-size: var(--fs-small); max-width: 9rem; }
+  .prices__side { display: grid; gap: var(--s-3); align-content: start; }
+  .prices__side p { margin-bottom: var(--s-2); }
+  .prices__side :global(.future-link--more) { justify-self: start; margin-top: var(--s-2); }
+  @media (min-width: 1024px) {
+    .prices .crown__lines { display: block; }
+    .prices .crown__lines span:nth-child(2), .prices .crown__lines span:nth-child(3) { display: none; }
+    .prices__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+    .ledger { grid-column: 1 / span 3; }
+    .ledger th, .ledger td { padding: var(--s-4) var(--cell); }
+    .ledger__value { font-size: 1.625rem; }
+    .prices__side { grid-column: 4; padding: 0 var(--cell); }
+  }
+</style>
